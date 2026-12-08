@@ -1,0 +1,22 @@
+[build]
+  functions = "netlify/functions"
+
+# Thumbnail image for articles stored as base64
+[[redirects]]
+  from = "/og/:id"
+  to = "/.netlify/functions/share?id=:id&img=1"
+  status = 200
+  force = true
+
+# Share links (new articles). Real static pages in /news/ still win if they exist.
+[[redirects]]
+  from = "/s/:id"
+  to = "/.netlify/functions/share?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/news/:id"
+  to = "/.netlify/functions/share?id=:id"
+  status = 200
+  force = false
